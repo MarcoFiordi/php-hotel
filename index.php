@@ -1,4 +1,12 @@
-<?php
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <?php
 
     $hotels = [
 
@@ -40,4 +48,45 @@
 
     ];
 
+    
+    
+    foreach ($hotels as $hotel ) {
+
+        echo "<h2>" . $hotel['name'] . "</h2>";
+        echo "<p>Descrizione: " . $hotel['description'] . "</p>";
+
+        if ($hotel['parking']){
+
+            echo "<p> Parcheggio: Si</p>";
+
+        } else {
+
+            echo "<p> Parcheggio; No</p>";
+        }
+
+        echo "<p>Voto " . $hotel['vote'] . "</p>";
+        echo "<p>Distanza dal centro " . $hotel['distance_to_center'] . " km</p>";
+    }
+
+
 ?>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
+
+
