@@ -39,6 +39,14 @@ $hotels = [
     ],
 
 ];
+
+$parking_requested = false;
+
+if (isset($_GET['parking']) && $_GET['parking'] == 1) {
+    //echo "parcheggi richiesti";
+    $parking_requested = true;
+}
+
 ?>
 
 
@@ -59,30 +67,41 @@ $hotels = [
 </head>
 
 <body>
-    <main class="container py-4">
+    <main class="container-fluid py-4">
+        <h1>Hotel disponibili</h1>
+        <hr>
+        <h2>Filtri</h2>
+        <hr class="mb-3">
 
         <form method="GET" class="mb-4">
-            <div class="form-check mb-3">
-                <input
-                    class="form-check-input"
-                    type="checkbox"
-                    name="parking"
-                    value="1"
-                    id="parking">
+            <div class="d-flex">
+                <div class="form-control mb-3">
+                    <input
+                        class="form-check-input"
+                        type="checkbox"
+                        name="parking"
+                        value="1"
+                        id="parking">
 
-                <label class="form-check-label" for="parking">
-                    Mostra solo hotel con parcheggio
-                </label>
+                    <label class="form-check-label" for="parking">
+                        Mostra solo hotel con parcheggio
+                    </label>
+                </div>
+                <div class="form-control mb-3">
+                    <input id="minimun_vote" name="minimun_vote" type="number" min="1" max="5">
+                    <label for="minimun_vote">Voto minimo</label>
+                </div>
             </div>
 
-            <button class="btn btn-primary" type="submit">
+
+            <button class="btn btn-dark" type="submit">
                 Filtra
             </button>
         </form>
-        
-        <h1>Hotel disponibili</h1>
+
+
         <div class="table-responsive">
-            <table class="table table-triped table-bordered">
+            <table class="table table-striped table-bordered">
                 <thead>
                     <tr>
                         <th>Nome</th>
@@ -97,6 +116,13 @@ $hotels = [
                     <?php
 
                     foreach ($hotels as $hotel) {
+
+                        if ($parking_requested) {
+
+                            if (!$hotel['parking']) {
+                                continue;
+                            }
+                        }
 
                         if ($hotel['parking']) {
                             $parking = 'Sì';
@@ -114,6 +140,8 @@ $hotels = [
 
                         echo "</tr>";
                     }
+
+
 
                     ?>
 
