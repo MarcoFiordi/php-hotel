@@ -46,6 +46,11 @@ if (isset($_GET['parking']) && $_GET['parking'] == 1) {
     //echo "parcheggi richiesti";
     $parking_requested = true;
 }
+$minimum_vote = 0;
+
+if (isset($_GET['minimum_vote']) && $_GET['minimum_vote'] !== '') {
+    $minimum_vote = (int) $_GET['minimum_vote'];
+}
 
 ?>
 
@@ -88,8 +93,8 @@ if (isset($_GET['parking']) && $_GET['parking'] == 1) {
                     </label>
                 </div>
                 <div class="form-control mb-3">
-                    <input id="minimun_vote" name="minimun_vote" type="number" min="1" max="5">
-                    <label for="minimun_vote">Voto minimo</label>
+                    <input id="minimum_vote" name="minimum_vote" type="number" min="1" max="5">
+                    <label for="minimum_vote">Voto minimo</label>
                 </div>
             </div>
 
@@ -123,7 +128,10 @@ if (isset($_GET['parking']) && $_GET['parking'] == 1) {
                                 continue;
                             }
                         }
-
+                        if ($hotel['vote'] < $minimum_vote) {
+                            continue;
+                        }
+                        
                         if ($hotel['parking']) {
                             $parking = 'Sì';
                         } else {
